@@ -1,0 +1,240 @@
+.seat-selection-page {
+  padding: 2rem 0;
+  background-color: var(--bg-primary);
+  min-height: calc(100vh - 80px);
+}
+
+.seat-header {
+  background: var(--bg-secondary);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.seat-header-info h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.seat-header-info p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.seat-layout-container {
+  display: flex;
+  gap: 2rem;
+}
+
+@media (max-width: 992px) {
+  .seat-layout-container {
+    flex-direction: column;
+  }
+}
+
+.seat-map-wrapper {
+  flex: 1;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  overflow-x: auto;
+}
+
+.screen-container {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.screen-line {
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  width: 80%;
+  box-shadow: 0 4px 15px rgba(248, 68, 100, 0.4);
+}
+
+.screen-text {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.seat-category {
+  width: 100%;
+}
+
+.category-name {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.seat-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.row-label {
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-right: 1rem;
+}
+
+.seat {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--seat-available-border);
+  background-color: var(--seat-available);
+  color: var(--text-primary);
+}
+
+.seat:hover:not(.booked) {
+  border-color: var(--accent-color);
+}
+
+.seat.selected {
+  background-color: var(--seat-selected);
+  border-color: var(--seat-selected);
+  color: white;
+}
+
+.seat.booked {
+  background-color: var(--seat-booked);
+  border-color: var(--seat-booked);
+  color: transparent;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.legend-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.legend-box.available {
+  background: var(--seat-available);
+  border: 1px solid var(--seat-available-border);
+}
+
+.legend-box.selected {
+  background: var(--seat-selected);
+}
+
+.legend-box.booked {
+  background: var(--seat-booked);
+}
+
+/* Booking Summary Sidebar */
+.booking-sidebar {
+  width: 350px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.sidebar-title {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.selected-seats-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.seat-badge {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.price-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.btn-block {
+  width: 100%;
+  display: block;
+  text-align: center;
+}
+
+@media (max-width: 992px) {
+  .booking-sidebar {
+    width: 100%;
+    position: static;
+  }
+}

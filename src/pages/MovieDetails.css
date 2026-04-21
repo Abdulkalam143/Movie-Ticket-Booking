@@ -1,0 +1,223 @@
+/* Movie Details Hero */
+.movie-hero {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-primary);
+  margin-bottom: 2rem;
+}
+
+.movie-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(8px);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.movie-hero-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bg-primary) 0%, rgba(11, 15, 25, 0.8) 50%, rgba(11, 15, 25, 0.4) 100%);
+  z-index: 1;
+}
+
+[data-theme='light'] .movie-hero-gradient {
+  background: linear-gradient(90deg, var(--bg-primary) 0%, rgba(244, 245, 247, 0.9) 50%, rgba(244, 245, 247, 0.6) 100%);
+}
+
+.movie-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 3rem;
+  padding: 3rem 0;
+}
+
+.movie-hero-poster {
+  width: 260px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  flex-shrink: 0;
+}
+
+.movie-hero-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.movie-hero-info h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.rating-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.movie-tags {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: var(--bg-secondary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Theatre Section */
+.theatre-section {
+  padding: 2rem 0 4rem;
+}
+
+.date-selector {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+  scrollbar-width: none;
+}
+
+.date-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.date-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 70px;
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.date-card:hover {
+  border-color: var(--accent-color);
+}
+
+.date-card.active {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.date-card .day {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.date-card .date {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.theatre-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.theatre-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.theatre-info {
+  flex: 1;
+}
+
+.theatre-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.theatre-info p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.show-timings {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.show-time-btn {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-color);
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.show-time-btn span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+.show-time-btn:hover {
+  background: var(--bg-primary);
+  border-color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+  .movie-hero-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .movie-tags {
+    justify-content: center;
+  }
+  .theatre-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
